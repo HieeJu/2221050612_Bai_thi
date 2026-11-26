@@ -29,6 +29,12 @@ public sealed class RegisterViewModel
     public string ConfirmPassword { get; set; } = string.Empty;
 }
 
+public sealed class ResendEmailConfirmationViewModel
+{
+    [Required, EmailAddress]
+    public string Email { get; set; } = string.Empty;
+}
+
 public sealed class ForgotPasswordViewModel
 {
     [Required, EmailAddress]

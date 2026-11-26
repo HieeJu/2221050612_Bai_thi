@@ -75,20 +75,45 @@ public sealed class AccountController(
             return View(model);
         }
 
-        var token = await userManager.GenerateEmailConfirmationTokenAsync(user);
-        var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
-        var link = Url.Action(nameof(ConfirmEmail), "Account",
-            new { userId = user.Id, token = encodedToken }, Request.Scheme);
-        var sent = await emailSender.SendAsync(user.Email!, "Xác thực tài khoản DemoMVC",
-            $"Mở liên kết sau để xác thực tài khoản: {link}");
+        var sent = await SendConfirmationEmailAsync(user);
 
         TempData["AccountMessage"] = sent
             ? "Tài khoản đã được tạo. Hãy kiểm tra email để xác thực trước khi đăng nhập."
-            : "Tài khoản đã được tạo nhưng email chưa gửi được. Quản trị viên cần kiểm tra cấu hình SMTP.";
+            : "Tài khoản đã được tạo nhưng email chưa gửi được. Vui lòng thử gửi lại email xác nhận sau.";
         if (!sent)
         {
             logger.LogWarning("Confirmation email could not be sent for a newly registered account.");
         }
+        return RedirectToAction(nameof(Message));
+    }
+
+    [AllowAnonymous]
+    [HttpGet]
+    public IActionResult ResendEmailConfirmation() =>
+        View(new ResendEmailConfirmationViewModel());
+
+    [AllowAnonymous]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ResendEmailConfirmation(ResendEmailConfirmationViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var user = await userManager.FindByEmailAsync(model.Email);
+        if (user is not null && !await userManager.IsEmailConfirmedAsync(user))
+        {
+            var sent = await SendConfirmationEmailAsync(user);
+            if (!sent)
+            {
+                logger.LogWarning("Could not resend the confirmation email for an unconfirmed account.");
+            }
+        }
+
+        TempData["AccountMessage"] =
+            "Nếu tài khoản tồn tại và chưa xác thực, hướng dẫn xác nhận sẽ được gửi đến email đó.";
         return RedirectToAction(nameof(Message));
     }
 
@@ -227,5 +252,18 @@ public sealed class AccountController(
         {
             ModelState.AddModelError(string.Empty, error.Description);
         }
+    }
+
+    private async Task<bool> SendConfirmationEmailAsync(ApplicationUser user)
+    {
+        var token = await userManager.GenerateEmailConfirmationTokenAsync(user);
+        var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+        var link = Url.Action(nameof(ConfirmEmail), "Account",
+            new { userId = user.Id, token = encodedToken }, Request.Scheme);
+
+        return await emailSender.SendAsync(
+            user.Email!,
+            "Xác thực tài khoản DemoMVC",
+            $"Mở liên kết sau để xác thực tài khoản: {link}");
     }
 }

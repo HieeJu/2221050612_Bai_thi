@@ -2,8 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using DemoMVC.Data;
 using DemoMVC.Authorization;
 using DemoMVC.Models;
+using DemoMVC.Models.Process;
 using DemoMVC.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,8 +42,10 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Email"));
-builder.Services.AddScoped<IAppEmailSender, SmtpEmailSender>();
+builder.Services.AddOptions();
+builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+builder.Services.AddTransient<IEmailSender, SendMailService>();
+builder.Services.AddTransient<IAppEmailSender, SendMailService>();
 builder.Services.AddScoped<ActionPermissionFilter>();
 builder.Services.AddScoped<IExcelImportService, ExcelImportService>();
 builder.Services.AddSingleton<ExcelImportPreviewStore>();

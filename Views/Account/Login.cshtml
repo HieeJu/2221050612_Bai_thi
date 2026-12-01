@@ -2,14 +2,77 @@
 @{
     ViewData["Title"] = "Đăng nhập";
 }
-<h1>Đăng nhập</h1>
-<form asp-action="Login" method="post" class="col-md-6">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <input asp-for="ReturnUrl" type="hidden" />
-    <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
-    <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" /><span asp-validation-for="Password" class="text-danger"></span></div>
-    <div class="form-check mb-3"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label"></label></div>
-    <button class="btn btn-primary" type="submit">Đăng nhập</button>
-    <a asp-action="ForgotPassword" class="btn btn-link">Quên mật khẩu?</a>
-    <a asp-action="Register" class="btn btn-link">Tạo tài khoản</a>
-</form>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth-space.css" asp-append-version="true" />
+}
+
+<div class="auth-page">
+    <div class="auth-shell">
+        <section class="auth-welcome" aria-labelledby="welcome-title">
+            <p class="auth-eyebrow">DEMOMVC · KHÔNG GIAN CỦA BẠN</p>
+            <h1 id="welcome-title">Sẵn sàng<br />khám phá?</h1>
+            <p class="auth-welcome-copy">Đăng nhập để tiếp tục hành trình của bạn.</p>
+            <svg class="auth-illustration auth-rocket" viewBox="0 0 260 210" role="img" aria-label="Minh họa tên lửa đang phóng">
+                <path d="M37 163c5-14 15-21 28-17 4-17 27-22 39-9 10-13 30-10 36 4 14-9 33 0 34 15 13-4 26 3 30 14H35c1-3 1-5 2-7Z" fill="#fff" stroke="#29324a" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M129 37c22 14 33 41 30 80l-18 25h-29l-18-25c-3-39 8-66 35-80Z" fill="#c6c6c6" stroke="#29324a" stroke-width="3" stroke-linejoin="round" />
+                <path d="M129 37c9 0 15 11 15 25h-30c0-14 6-25 15-25Z" fill="#e8e8e8" stroke="#29324a" stroke-width="2.5" />
+                <path d="M119 77h20v42h-20z" fill="#fff" stroke="#29324a" stroke-width="2.5" />
+                <path d="M111 128h36v20h-36z" fill="#48d6b3" stroke="#29324a" stroke-width="2.5" />
+                <path d="M111 128 97 145l14 3m36-20 14 17-14 3" fill="#f3f3f3" stroke="#29324a" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M121 149v17m16-17v17" stroke="#ee7b5a" stroke-width="6" stroke-linecap="round" />
+                <path d="M77 128V96c0-9 5-15 11-15s11 6 11 15v31m63 0V96c0-9 5-15 11-15s11 6 11 15v32" fill="#efefef" stroke="#29324a" stroke-width="2.5" />
+                <path d="M81 105h14m-14 8h14m68-8h14m-14 8h14" stroke="#657ca6" stroke-width="2" />
+                <circle cx="49" cy="50" r="9" fill="#48d6b3" stroke="#29324a" stroke-width="2" />
+                <path d="M32 50h10m16 0h8M203 78l13-8m-7 15 12-7" stroke="#29324a" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="212" cy="74" r="8" fill="#ee7b5a" stroke="#29324a" stroke-width="2" />
+                <circle cx="70" cy="76" r="2.5" fill="#c8cedb" /><circle cx="190" cy="40" r="2.5" fill="#c8cedb" />
+                <path d="m187 116 3 3m-3 0 3-3M58 103l3 3m-3 0 3-3" stroke="#aab4c7" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <nav class="auth-switch-links" aria-label="Chuyển đổi tài khoản">
+                <a asp-action="Register" class="auth-button auth-button-primary">TẠO TÀI KHOẢN</a>
+                <a asp-action="Login" class="auth-button auth-button-coral" aria-current="page">ĐĂNG NHẬP</a>
+            </nav>
+            <a asp-controller="Home" asp-action="Privacy" class="auth-terms">Điều khoản &amp; quyền riêng tư</a>
+        </section>
+
+        <section class="auth-form-card" aria-labelledby="login-title">
+            <div class="auth-form-inner">
+                <p class="auth-eyebrow auth-eyebrow-light">CHÀO MỪNG TRỞ LẠI</p>
+                <h2 id="login-title">Đăng nhập</h2>
+                <p class="auth-form-intro">Nhập thông tin để tiếp tục.</p>
+                <form asp-action="Login" method="post" class="auth-form">
+                    <div asp-validation-summary="ModelOnly" class="auth-validation-summary"></div>
+                    <input asp-for="ReturnUrl" type="hidden" />
+                    <div class="auth-field">
+                        <label asp-for="Email" class="visually-hidden">Email</label>
+                        <span class="auth-field-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>
+                        </span>
+                        <input asp-for="Email" class="auth-input" placeholder="Email" autocomplete="email" />
+                    </div>
+                    <span asp-validation-for="Email" class="auth-field-error"></span>
+                    <div class="auth-field">
+                        <label asp-for="Password" class="visually-hidden">Mật khẩu</label>
+                        <span class="auth-field-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2" /></svg>
+                        </span>
+                        <input asp-for="Password" class="auth-input" placeholder="Mật khẩu" autocomplete="current-password" />
+                    </div>
+                    <span asp-validation-for="Password" class="auth-field-error"></span>
+                    <div class="auth-remember">
+                        <input asp-for="RememberMe" />
+                        <label asp-for="RememberMe">Ghi nhớ đăng nhập</label>
+                    </div>
+                    <button class="auth-submit" type="submit">ĐĂNG NHẬP</button>
+                </form>
+                <div class="auth-secondary-links">
+                    <a asp-action="ForgotPassword">Quên mật khẩu?</a>
+                    <span aria-hidden="true">·</span>
+                    <a asp-action="ResendEmailConfirmation">Gửi lại email xác nhận</a>
+                </div>
+                <p class="auth-mobile-switch">Chưa có tài khoản? <a asp-action="Register">Tạo tài khoản</a></p>
+            </div>
+        </section>
+    </div>
+</div>

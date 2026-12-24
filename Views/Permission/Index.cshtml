@@ -30,6 +30,10 @@
                                 {
                                     <span>Toàn quyền</span>
                                 }
+                                else if (DemoMVC.Authorization.ActionPermissionSnapshot.IsAdministratorOnlyController(action.Controller))
+                                {
+                                    <span>Chỉ Admin</span>
+                                }
                                 else if (action.IsPublic)
                                 {
                                     <span>Công khai</span>

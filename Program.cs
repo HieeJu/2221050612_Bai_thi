@@ -46,6 +46,7 @@ builder.Services.AddOptions();
 builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
 builder.Services.AddTransient<IEmailSender, SendMailService>();
 builder.Services.AddTransient<IAppEmailSender, SendMailService>();
+builder.Services.AddScoped<IActionPermissionService, ActionPermissionService>();
 builder.Services.AddScoped<ActionPermissionFilter>();
 builder.Services.AddScoped<IExcelImportService, ExcelImportService>();
 builder.Services.AddSingleton<ExcelImportPreviewStore>();

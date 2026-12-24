@@ -1,3 +1,4 @@
+using DemoMVC.Authorization;
 using DemoMVC.Data;
 using DemoMVC.Models;
 using Microsoft.AspNetCore.Identity;
@@ -45,7 +46,8 @@ public sealed class PermissionController(
     {
         var roles = await roleManager.Roles.ToListAsync();
         var manageableRoleIds = roles.Where(role => role.Name != "Admin").Select(role => role.Id).ToHashSet();
-        var validActionIds = await context.ControllerActions.Select(action => action.Id).ToHashSetAsync();
+        var actionControllers = await context.ControllerActions
+            .ToDictionaryAsync(action => action.Id, action => action.Controller);
         var requested = new HashSet<(string RoleId, int ActionId)>();
 
         foreach (var grantKey in model.GrantKeys.Distinct())
@@ -54,9 +56,10 @@ public sealed class PermissionController(
             if (separator <= 0 ||
                 !int.TryParse(grantKey[(separator + 1)..], out var actionId) ||
                 !manageableRoleIds.Contains(grantKey[..separator]) ||
-                !validActionIds.Contains(actionId))
+                !actionControllers.TryGetValue(actionId, out var controller) ||
+                ActionPermissionSnapshot.IsAdministratorOnlyController(controller))
             {
-                return BadRequest(new { message = "Dữ liệu phân quyền không hợp lệ." });
+                return BadRequest(new { message = "Dữ liệu phân quyền không hợp lệ hoặc quyền chỉ dành cho Admin." });
             }
             requested.Add((grantKey[..separator], actionId));
         }

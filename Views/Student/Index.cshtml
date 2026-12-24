@@ -1,6 +1,8 @@
+@inject DemoMVC.Authorization.IActionPermissionService ActionPermissionService
 @model IEnumerable<DemoMVC.Models.Student>
 @{
     ViewData["Title"] = "Quản Lý Sinh Viên";
+    var permissions = await ActionPermissionService.GetSnapshotAsync(Context);
 }
 
 <div class="page-heading">
@@ -13,10 +15,13 @@
         <h1>Quản Lý Sinh Viên</h1>
         <p class="page-description">Theo dõi và quản lý thông tin sinh viên trong hệ thống.</p>
     </div>
-    <button type="button" class="btn btn-primary create-student-button" id="btnCreate" data-url="@Url.Action("Create")">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" /></svg>
-        Thêm mới
-    </button>
+    @if (permissions.CanAccess("Student", "Create"))
+    {
+        <button type="button" class="btn btn-primary create-student-button" id="btnCreate" data-url="@Url.Action("Create")">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" /></svg>
+            Thêm mới
+        </button>
+    }
 </div>
 <div id="crudMessage" class="alert d-none" role="status"></div>
 
@@ -26,7 +31,7 @@
             <h2 id="student-list-heading">Danh sách sinh viên</h2>
             <p>Danh sách thông tin sinh viên hiện có</p>
         </div>
-        @if (User.IsInRole("Admin"))
+        @if (permissions.CanAccess("ExcelImport", "Index"))
         {
             <a class="btn btn-outline-success excel-import-button" asp-controller="ExcelImport" asp-action="Index">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13l4 5m0-5-4 5m7-5v5" /></svg>

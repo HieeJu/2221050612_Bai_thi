@@ -3,15 +3,23 @@
 @foreach (var item in Model)
 {
     <tr id="row_@item.StudentId">
-        <td>@item.StudentId</td>
-        <td>@item.FullName</td>
-        <td>@item.Faculty?.FacultyName</td>
-        <td>@item.Address</td>
-        <td>@item.Email</td>
-        <td>
-            <button type="button" class="btn btn-sm btn-info btn-detail" data-url="@Url.Action("Details", new { id = item.StudentId })">Xem</button>
-            <button type="button" class="btn btn-sm btn-warning btn-edit" data-url="@Url.Action("Edit", new { id = item.StudentId })">Sửa</button>
-            <button type="button" class="btn btn-sm btn-danger btn-delete" data-url="@Url.Action("Delete", new { id = item.StudentId })">Xóa</button>
+        <td><span class="student-code">@item.StudentId</span></td>
+        <td class="student-name">@item.FullName</td>
+        <td><span class="faculty-badge">@(item.Faculty?.FacultyName ?? "—")</span></td>
+        <td>@(string.IsNullOrWhiteSpace(item.Address) ? "—" : item.Address)</td>
+        <td>@(string.IsNullOrWhiteSpace(item.Email) ? "—" : item.Email)</td>
+        <td class="actions-cell">
+            <div class="student-actions" role="group" aria-label="Thao tác với sinh viên @item.FullName">
+                <button type="button" class="btn btn-detail" data-id="@item.StudentId" data-url="@Url.Action("Details", new { id = item.StudentId })" aria-label="Xem sinh viên @item.FullName" title="Xem">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                </button>
+                <button type="button" class="btn btn-edit" data-id="@item.StudentId" data-url="@Url.Action("Edit", new { id = item.StudentId })" aria-label="Sửa sinh viên @item.FullName" title="Sửa">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15z" /></svg>
+                </button>
+                <button type="button" class="btn btn-delete" data-id="@item.StudentId" data-url="@Url.Action("Delete", new { id = item.StudentId })" aria-label="Xóa sinh viên @item.FullName" title="Xóa">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6" /></svg>
+                </button>
+            </div>
         </td>
     </tr>
 }

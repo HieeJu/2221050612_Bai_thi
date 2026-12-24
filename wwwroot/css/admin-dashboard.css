@@ -1,0 +1,688 @@
+:root {
+    --dashboard-sidebar: #2d2d2d;
+    --dashboard-sidebar-hover: #363636;
+    --dashboard-topbar: #73b1ea;
+    --dashboard-page: #f4f6f9;
+    --dashboard-ink: #252a31;
+    --dashboard-muted: #78818d;
+    --dashboard-border: #e7eaf0;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--dashboard-page);
+    color: var(--dashboard-ink);
+}
+
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    position: fixed;
+    z-index: 1040;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 258px;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--dashboard-sidebar);
+    color: #fff;
+    transition: transform .24s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    min-height: 78px;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, .09);
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar-brand:hover {
+    color: #fff;
+}
+
+.sidebar-brand strong,
+.sidebar-brand small {
+    display: block;
+}
+
+.sidebar-brand strong {
+    font-size: 17px;
+    letter-spacing: .2px;
+}
+
+.sidebar-brand small {
+    margin-top: 3px;
+    color: #a7adb5;
+    font-size: 9px;
+    letter-spacing: 1.15px;
+}
+
+.brand-mark {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--dashboard-topbar);
+    color: #183c5b;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.sidebar-navigation {
+    flex: 1;
+    padding: 18px 12px;
+}
+
+.sidebar-section-label {
+    padding: 13px 12px 8px;
+    color: #90969e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-link {
+    display: flex;
+    min-height: 43px;
+    align-items: center;
+    gap: 12px;
+    margin: 2px 0;
+    padding: 9px 12px;
+    border-radius: 7px;
+    color: #c9cdd2;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: var(--dashboard-sidebar-hover);
+    color: #fff;
+}
+
+.sidebar-link.active {
+    box-shadow: inset 3px 0 #73b1ea;
+}
+
+.sidebar-link svg,
+.sidebar-toggle svg,
+.logout-button svg,
+.create-student-button svg,
+.excel-import-button svg,
+.search-input-wrap svg,
+.student-actions svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.sidebar-footer {
+    padding: 16px 22px;
+    border-top: 1px solid rgba(255, 255, 255, .09);
+    color: #9298a0;
+    font-size: 12px;
+}
+
+.admin-main {
+    display: flex;
+    width: calc(100% - 258px);
+    min-height: 100vh;
+    flex-direction: column;
+    margin-left: 258px;
+}
+
+.admin-topbar {
+    position: sticky;
+    z-index: 1020;
+    top: 0;
+    display: flex;
+    min-height: 66px;
+    align-items: center;
+    gap: 16px;
+    padding: 0 28px;
+    background: var(--dashboard-topbar);
+    box-shadow: 0 2px 7px rgba(37, 57, 78, .12);
+}
+
+.topbar-title {
+    color: #173a59;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.sidebar-toggle {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .22);
+    color: #173a59;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(255, 255, 255, .38);
+}
+
+.topbar-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.account-avatar {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(23, 58, 89, .18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .55);
+    color: #173a59;
+    font-weight: 700;
+}
+
+.account-name {
+    max-width: 240px;
+    overflow: hidden;
+    color: #173a59;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.topbar-account form {
+    margin: 0;
+}
+
+.logout-button,
+.topbar-auth-link {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, .28);
+    color: #173a59;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.logout-button:hover,
+.topbar-auth-link:hover {
+    background: rgba(255, 255, 255, .48);
+    color: #102d46;
+}
+
+.logout-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.admin-content {
+    width: 100%;
+    flex: 1;
+    padding: 30px clamp(18px, 3vw, 42px);
+}
+
+.admin-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px clamp(18px, 3vw, 42px);
+    border-top: 1px solid var(--dashboard-border);
+    background: #fff;
+    color: var(--dashboard-muted);
+    font-size: 12px;
+}
+
+.admin-footer a {
+    color: #5b86b1;
+    text-decoration: none;
+}
+
+.sidebar-backdrop {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .sidebar-collapsed .admin-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar-collapsed .admin-main {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+    color: #9098a3;
+    font-size: 12px;
+}
+
+.breadcrumb-nav a {
+    color: #6289af;
+    text-decoration: none;
+}
+
+.page-heading h1 {
+    margin: 0;
+    color: #262c34;
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 700;
+}
+
+.page-description {
+    margin: 7px 0 0;
+    color: var(--dashboard-muted);
+    font-size: 14px;
+}
+
+.create-student-button,
+.excel-import-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.create-student-button {
+    padding: 10px 16px;
+    border-color: #428ed1;
+    background: #428ed1;
+    box-shadow: 0 3px 8px rgba(66, 142, 209, .2);
+}
+
+.create-student-button:hover {
+    border-color: #347ebd;
+    background: #347ebd;
+}
+
+.create-student-button svg,
+.excel-import-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.data-card {
+    overflow: hidden;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(34, 48, 65, .045);
+}
+
+.data-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--dashboard-border);
+}
+
+.data-card-header h2 {
+    margin: 0;
+    color: #2a3038;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.data-card-header p {
+    margin: 5px 0 0;
+    color: var(--dashboard-muted);
+    font-size: 12px;
+}
+
+.excel-import-button {
+    padding: 8px 11px;
+    font-size: 13px;
+}
+
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+}
+
+.page-size-control,
+.table-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #5f6874;
+    font-size: 12px;
+}
+
+.page-size-control .form-select {
+    width: auto;
+    min-width: 72px;
+}
+
+.table-search {
+    gap: 10px;
+}
+
+.search-input-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.search-input-wrap svg {
+    position: absolute;
+    left: 10px;
+    width: 16px;
+    height: 16px;
+    color: #8d96a2;
+}
+
+.search-input-wrap .form-control {
+    width: min(250px, 52vw);
+    padding-left: 33px;
+}
+
+.student-table {
+    min-width: 850px;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.student-table thead th {
+    padding: 13px 15px;
+    border: 0;
+    background: #2c2c2c;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.student-table tbody td {
+    padding: 13px 15px;
+    border-color: #edf0f3;
+    color: #535d68;
+    font-size: 13px;
+}
+
+.student-table tbody tr:hover:not(#studentEmptyState) {
+    background: #f8fbfe;
+}
+
+.student-table .student-name {
+    color: #303842;
+    font-weight: 600;
+}
+
+.student-code,
+.faculty-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #eef5fc;
+    color: #3974aa;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.faculty-badge {
+    background: #eef7f1;
+    color: #4a8660;
+    font-weight: 550;
+}
+
+.actions-heading,
+.actions-cell {
+    text-align: center;
+}
+
+.student-actions {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid #e4e8ed;
+    border-radius: 6px;
+}
+
+.student-actions .btn {
+    display: grid;
+    width: 34px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid #e4e8ed;
+    border-radius: 0;
+    background: #fff;
+}
+
+.student-actions .btn:last-child {
+    border-right: 0;
+}
+
+.student-actions .btn-detail {
+    color: #4f9bd8;
+}
+
+.student-actions .btn-edit {
+    color: #d29a22;
+}
+
+.student-actions .btn-delete {
+    color: #d85b62;
+}
+
+.student-actions .btn:hover {
+    background: #f3f6f9;
+}
+
+.student-actions svg {
+    width: 16px;
+    height: 16px;
+}
+
+.empty-state {
+    padding: 30px !important;
+    color: var(--dashboard-muted) !important;
+    text-align: center;
+}
+
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--dashboard-border);
+}
+
+.table-info {
+    color: var(--dashboard-muted);
+    font-size: 12px;
+}
+
+.table-pagination {
+    display: flex;
+    gap: 5px;
+}
+
+.table-pagination:empty {
+    display: none;
+}
+
+.table-pagination .page-button {
+    min-width: 32px;
+    height: 32px;
+    padding: 4px 8px;
+    border: 1px solid #e1e6ec;
+    border-radius: 5px;
+    background: #fff;
+    color: #57616d;
+    font-size: 12px;
+}
+
+.table-pagination .page-button:hover:not(:disabled),
+.table-pagination .page-button.active {
+    border-color: #428ed1;
+    background: #428ed1;
+    color: #fff;
+}
+
+.table-pagination .page-button:disabled {
+    color: #aeb5bd;
+    cursor: default;
+}
+
+@media (max-width: 767.98px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar-open .admin-sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-open .sidebar-backdrop {
+        position: fixed;
+        z-index: 1030;
+        inset: 0;
+        display: block;
+        border: 0;
+        background: rgba(17, 24, 32, .45);
+    }
+
+    .admin-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .admin-topbar {
+        min-height: 60px;
+        gap: 10px;
+        padding: 0 16px;
+    }
+
+    .topbar-title {
+        font-size: 14px;
+    }
+
+    .account-name {
+        display: none;
+    }
+
+    .topbar-account {
+        gap: 7px;
+    }
+
+    .logout-button {
+        min-height: 34px;
+        padding: 7px;
+    }
+
+    .logout-button span {
+        display: none;
+    }
+
+    .admin-content {
+        padding: 22px 15px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .page-description {
+        max-width: 50ch;
+    }
+
+    .create-student-button {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .data-card-header,
+    .table-toolbar {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .page-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .create-student-button {
+        align-self: flex-start;
+    }
+
+    .data-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-input-wrap .form-control {
+        width: min(230px, 62vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

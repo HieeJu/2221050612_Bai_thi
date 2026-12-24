@@ -1,33 +1,84 @@
 @model IEnumerable<DemoMVC.Models.Student>
+@{
+    ViewData["Title"] = "Quản Lý Sinh Viên";
+}
 
-<h2>Quản Lý Sinh Viên</h2>
+<div class="page-heading">
+    <div>
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Quản Lý Sinh Viên</span>
+        </nav>
+        <h1>Quản Lý Sinh Viên</h1>
+        <p class="page-description">Theo dõi và quản lý thông tin sinh viên trong hệ thống.</p>
+    </div>
+    <button type="button" class="btn btn-primary create-student-button" id="btnCreate" data-url="@Url.Action("Create")">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" /></svg>
+        Thêm mới
+    </button>
+</div>
 <div id="crudMessage" class="alert d-none" role="status"></div>
 
-<p>
-    <!-- Nút kích hoạt mở Modal Thêm mới -->
-    <button type="button" class="btn btn-primary" id="btnCreate" data-url="@Url.Action("Create")">
-        Thêm Mới (Ajax)
-    </button>
-</p>
+<section class="data-card" aria-labelledby="student-list-heading">
+    <div class="data-card-header">
+        <div>
+            <h2 id="student-list-heading">Danh sách sinh viên</h2>
+            <p>Danh sách thông tin sinh viên hiện có</p>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-outline-success excel-import-button" asp-controller="ExcelImport" asp-action="Index">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13l4 5m0-5-4 5m7-5v5" /></svg>
+                Nhập Excel
+            </a>
+        }
+    </div>
+    <div class="table-toolbar">
+        <label class="page-size-control">
+            <span>Hiển thị</span>
+            <select class="form-select form-select-sm" id="studentPageSize" aria-label="Số dòng hiển thị">
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="all">Tất cả</option>
+            </select>
+            <span>dòng</span>
+        </label>
+        <label class="table-search">
+            <span>Tìm kiếm</span>
+            <span class="search-input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+                <input class="form-control form-control-sm" id="studentSearch" type="search" placeholder="Nhập từ khóa..." autocomplete="off" />
+            </span>
+        </label>
+    </div>
+    <div class="table-responsive">
+        <table class="table student-table" id="studentTable" data-rows-url="@Url.Action("Rows")">
+            <thead>
+                <tr>
+                    <th scope="col">Mã SV</th>
+                    <th scope="col">Họ Tên</th>
+                    <th scope="col">Khoa</th>
+                    <th scope="col">Địa Chỉ</th>
+                    <th scope="col">Email</th>
+                    <th scope="col" class="actions-heading">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <partial name="_Rows" model="Model" />
+                <tr id="studentEmptyState" hidden>
+                    <td colspan="6" class="empty-state">Không tìm thấy sinh viên phù hợp.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="table-footer">
+        <span id="studentTableInfo" class="table-info" aria-live="polite"></span>
+        <nav id="studentPagination" class="table-pagination" aria-label="Phân trang danh sách sinh viên"></nav>
+    </div>
+</section>
 
-<table class="table table-striped table-bordered" id="studentTable"
-       data-rows-url="@Url.Action("Rows")">
-    <thead>
-        <tr>
-            <th>Mã SV</th>
-            <th>Họ Tên</th>
-            <th>Khoa</th>
-            <th>Địa Chỉ</th>
-            <th>Email</th>
-            <th>Thao tác</th>
-        </tr>
-    </thead>
-    <tbody>
-        <partial name="_Rows" model="Model" />
-    </tbody>
-</table>
-
-<!-- ================= BOOTSTRAP MODAL CHUNG ================= -->
 <div class="modal fade" id="genericModal" tabindex="-1" role="dialog" aria-labelledby="genericModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content" id="modalContent">

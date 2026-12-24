@@ -1,6 +1,82 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Thông tin";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+@section Styles {
+    <link rel="stylesheet" href="~/css/info-page.css" asp-append-version="true" />
+}
+
+<div class="info-page">
+    <div class="info-page-heading">
+        <nav class="info-breadcrumb" aria-label="Breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Thông tin</span>
+        </nav>
+        <h1>Thông tin</h1>
+    </div>
+
+    <section class="course-info-card" aria-labelledby="course-info-title">
+        <header class="course-info-header">
+            <span class="course-info-header-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v16.5M8 7h8m-8 4h8m-8 4h5" /></svg>
+            </span>
+            <div>
+                <p>THÔNG TIN HỌC TẬP</p>
+                <h2 id="course-info-title">Thông Tin Học Phần &amp; Đồ Án</h2>
+            </div>
+        </header>
+
+        <div class="course-info-body">
+            <div class="course-info-grid">
+                <article class="course-info-item">
+                    <span class="course-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v16.5M8 7h8m-8 4h8" /></svg>
+                    </span>
+                    <div>
+                        <h3>Tên học phần</h3>
+                        <p>Phát triển phần mềm quản lý</p>
+                    </div>
+                </article>
+
+                <article class="course-info-item">
+                    <span class="course-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+                    </span>
+                    <div>
+                        <h3>Sinh viên thực hiện</h3>
+                        <p>Vũ Ngọc Hiệu</p>
+                    </div>
+                </article>
+
+                <article class="course-info-item">
+                    <span class="course-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8m-8 4h5m-5 4h8" /></svg>
+                    </span>
+                    <div>
+                        <h3>Mã sinh viên (MSV)</h3>
+                        <span class="student-id-badge">2221050612</span>
+                    </div>
+                </article>
+
+                <article class="course-info-item">
+                    <span class="course-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5-9 5zM7 12v5c3 2 7 2 10 0v-5m4-3v6" /><circle cx="21" cy="17" r="1" /></svg>
+                    </span>
+                    <div>
+                        <h3>Giáo viên hướng dẫn</h3>
+                        <p>Phạm Quang Hiển</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <footer class="course-info-footer">
+            <p>Hệ thống Quản lý Đào tạo <span aria-hidden="true">·</span> Dự án DemoMVC</p>
+            <a class="home-return-button" asp-controller="Home" asp-action="Index">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 18-6-6 6-6m-6 6h13" /></svg>
+                Quay lại Trang chủ
+            </a>
+        </footer>
+    </section>
+</div>

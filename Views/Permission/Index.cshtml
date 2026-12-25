@@ -1,9 +1,9 @@
 @model DemoMVC.Models.PermissionMatrixViewModel
 @{
-    ViewData["Title"] = "Phân quyền theo Action";
+    ViewData["Title"] = "Phân quyền";
 }
-<h1>Phân quyền theo Controller/Action</h1>
-<p>Role Admin luôn có toàn quyền. Action công khai của luồng xác thực không bị giới hạn bởi ma trận.</p>
+<h1>Phân quyền</h1>
+
 <div id="crudMessage" class="alert d-none" role="status"></div>
 <form asp-action="Save" method="post" data-ajax-form="true" data-refresh="false">
     @Html.AntiForgeryToken()

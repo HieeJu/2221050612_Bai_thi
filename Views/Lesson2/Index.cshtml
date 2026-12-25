@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Lesson 2 - Routing & Controller";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/lessons.css" asp-append-version="true" />
+}
+
+<div class="lesson-page">
+    <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+        <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Lesson 2</span>
+    </nav>
+
+    <article class="lesson-card">
+        <header class="lesson-card-header">
+            <div class="lesson-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M8 13h25m-6-6 6 6-6 6M40 35H15m6-6-6 6 6 6" /><circle cx="8" cy="35" r="3" /><circle cx="40" cy="13" r="3" /></svg>
+            </div>
+            <div class="lesson-heading-copy">
+                <span class="lesson-badge">LESSON 02</span>
+                <h1>Routing &amp; Controller</h1>
+                <p>Định tuyến yêu cầu đến đúng action để xử lý.</p>
+            </div>
+        </header>
+
+        <div class="lesson-card-body">
+            <ol class="lesson-points">
+                <li><code>MapControllerRoute</code> khai báo quy tắc định tuyến theo mẫu controller/action.</li>
+                <li>Mẫu mặc định thường có dạng <code>{controller=Home}/{action=Index}/{id?}</code>.</li>
+                <li>Routing đọc URL và chọn controller cùng action phù hợp để thực thi.</li>
+                <li>Controller kế thừa <code>Controller</code>; mỗi action xử lý một yêu cầu cụ thể.</li>
+                <li>Tham số như <code>/Products/Details/42</code> có thể truyền giá trị <code>42</code> vào <code>id</code>.</li>
+                <li>Model binding ánh xạ dữ liệu từ route, query string hoặc form vào tham số action.</li>
+            </ol>
+
+            <div class="lesson-tags" aria-label="Từ khóa">
+                <span>Routing</span>
+                <span>Controller</span>
+                <span>Model binding</span>
+            </div>
+
+            <nav class="lesson-navigation" aria-label="Điều hướng bài học">
+                <a class="lesson-nav-button" asp-controller="Lesson1" asp-action="Index"><span aria-hidden="true">←</span> Bài trước</a>
+                <a class="lesson-nav-button" asp-controller="Lesson3" asp-action="Index">Bài tiếp theo <span aria-hidden="true">→</span></a>
+                <a class="lesson-nav-home" asp-controller="Home" asp-action="Index">Quay lại Trang chủ</a>
+            </nav>
+        </div>
+    </article>
+</div>

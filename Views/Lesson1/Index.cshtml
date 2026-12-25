@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Lesson 1 - Giới thiệu ASP.NET Core MVC";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/lessons.css" asp-append-version="true" />
+}
+
+<div class="lesson-page">
+    <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+        <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Lesson 1</span>
+    </nav>
+
+    <article class="lesson-card">
+        <header class="lesson-card-header">
+            <div class="lesson-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="m24 5 19 10-19 10L5 15 24 5Z" /><path d="m5 23 19 10 19-10M5 31l19 10 19-10" /></svg>
+            </div>
+            <div class="lesson-heading-copy">
+                <span class="lesson-badge">LESSON 01</span>
+                <h1>Giới thiệu ASP.NET Core MVC</h1>
+                <p>Nền tảng tổ chức một ứng dụng web theo mô hình MVC.</p>
+            </div>
+        </header>
+
+        <div class="lesson-card-body">
+            <ol class="lesson-points">
+                <li>MVC tách ứng dụng thành Model, View và Controller để mỗi phần có trách nhiệm rõ ràng.</li>
+                <li>Model biểu diễn dữ liệu và các quy tắc nghiệp vụ của ứng dụng.</li>
+                <li>View trình bày dữ liệu thành giao diện HTML cho người dùng.</li>
+                <li>Controller nhận yêu cầu, điều phối xử lý và chọn kết quả trả về.</li>
+                <li>Dự án thường có các thư mục Controllers, Models, Views và tài nguyên tĩnh wwwroot.</li>
+                <li>Luồng cơ bản: HTTP request → routing → action → model/view → HTTP response.</li>
+            </ol>
+
+            <div class="lesson-tags" aria-label="Từ khóa">
+                <span>MVC</span>
+                <span>HTTP</span>
+                <span>Project structure</span>
+            </div>
+
+            <nav class="lesson-navigation" aria-label="Điều hướng bài học">
+                <span class="lesson-nav-button is-disabled" aria-disabled="true">Bài trước</span>
+                <a class="lesson-nav-button" asp-controller="Lesson2" asp-action="Index">Bài tiếp theo <span aria-hidden="true">→</span></a>
+                <a class="lesson-nav-home" asp-controller="Home" asp-action="Index">Quay lại Trang chủ</a>
+            </nav>
+        </div>
+    </article>
+</div>

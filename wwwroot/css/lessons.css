@@ -1,0 +1,233 @@
+.lesson-page {
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+.lesson-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: #9098a3;
+    font-size: 13px;
+}
+
+.lesson-breadcrumb a {
+    color: #6289af;
+    text-decoration: none;
+}
+
+.lesson-breadcrumb a:hover {
+    color: #347ebd;
+    text-decoration: underline;
+}
+
+.lesson-card {
+    overflow: hidden;
+    border: 1px solid #e7eaf0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(34, 48, 65, .08);
+}
+
+.lesson-card-header {
+    display: flex;
+    min-height: 174px;
+    align-items: center;
+    gap: 24px;
+    padding: 30px clamp(22px, 5vw, 48px);
+    background: linear-gradient(120deg, #73b1ea 0%, #4a90d9 100%);
+    color: #fff;
+}
+
+.lesson-heading-icon {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .38);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .16);
+}
+
+.lesson-heading-icon svg {
+    width: 46px;
+    height: 46px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.lesson-heading-copy {
+    min-width: 0;
+}
+
+.lesson-badge {
+    display: inline-flex;
+    margin-bottom: 9px;
+    padding: 5px 9px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+}
+
+.lesson-heading-copy h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+.lesson-heading-copy p {
+    margin: 7px 0 0;
+    color: rgba(255, 255, 255, .88);
+    font-size: 14px;
+}
+
+.lesson-card-body {
+    padding: clamp(22px, 4vw, 38px) clamp(22px, 5vw, 48px);
+}
+
+.lesson-points {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lesson-point;
+}
+
+.lesson-points li {
+    position: relative;
+    min-height: 34px;
+    padding: 5px 0 5px 48px;
+    color: #4c5662;
+    font-size: 14px;
+    line-height: 1.65;
+    counter-increment: lesson-point;
+}
+
+.lesson-points li::before {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 10px;
+    background: #eef6fd;
+    color: #4388c5;
+    content: counter(lesson-point, decimal-leading-zero);
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.lesson-points code {
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: #f1f4f7;
+    color: #356d9e;
+    font-size: .92em;
+}
+
+.lesson-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f3;
+}
+
+.lesson-tags span {
+    padding: 6px 10px;
+    border: 1px solid #e4edf6;
+    border-radius: 999px;
+    background: #f5f9fd;
+    color: #527b9f;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.lesson-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.lesson-nav-button,
+.lesson-nav-home {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid #dce7f1;
+    border-radius: 8px;
+    color: #397bb6;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+
+.lesson-nav-button:hover,
+.lesson-nav-home:hover {
+    border-color: #b6d2eb;
+    background: #f2f8fd;
+    color: #286ba7;
+}
+
+.lesson-nav-button.is-disabled {
+    border-color: #edf0f3;
+    color: #a9afb7;
+    cursor: not-allowed;
+}
+
+.lesson-nav-home {
+    margin-left: auto;
+    border-color: transparent;
+    color: #687482;
+}
+
+@media (max-width: 575.98px) {
+    .lesson-card-header {
+        align-items: flex-start;
+        gap: 15px;
+        padding: 24px 20px;
+    }
+
+    .lesson-heading-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+    }
+
+    .lesson-heading-icon svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .lesson-heading-copy p {
+        font-size: 12px;
+    }
+
+    .lesson-points li {
+        padding-left: 42px;
+        font-size: 13px;
+    }
+
+    .lesson-nav-home {
+        margin-left: 0;
+    }
+}

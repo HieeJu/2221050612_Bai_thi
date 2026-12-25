@@ -73,13 +73,40 @@
                         <span>Phân quyền</span>
                     </a>
                 }
-                @if (permissions.CanAccess("Lesson4", "Index"))
+                @if (permissions.CanAccess("Lesson1", "Index") ||
+                     permissions.CanAccess("Lesson2", "Index") ||
+                     permissions.CanAccess("Lesson3", "Index") ||
+                     permissions.CanAccess("Lesson4", "Index"))
                 {
-                    <div class="sidebar-section-label">NỘI DUNG HỌC TẬP</div>
-                    <a class="sidebar-link @(currentController == "Lesson4" ? "active" : "")" asp-controller="Lesson4" asp-action="Index">
-                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v16.5M8 7h8m-8 4h8m-8 4h5" /></svg>
-                        <span>Lesson 4</span>
-                    </a>
+                    <div class="sidebar-section-label">BÀI HỌC</div>
+                    @if (permissions.CanAccess("Lesson1", "Index"))
+                    {
+                        <a class="sidebar-link @(currentController == "Lesson1" ? "active" : "")" asp-controller="Lesson1" asp-action="Index">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5" /></svg>
+                            <span>Lesson 1</span>
+                        </a>
+                    }
+                    @if (permissions.CanAccess("Lesson2", "Index"))
+                    {
+                        <a class="sidebar-link @(currentController == "Lesson2" ? "active" : "")" asp-controller="Lesson2" asp-action="Index">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4" /></svg>
+                            <span>Lesson 2</span>
+                        </a>
+                    }
+                    @if (permissions.CanAccess("Lesson3", "Index"))
+                    {
+                        <a class="sidebar-link @(currentController == "Lesson3" ? "active" : "")" asp-controller="Lesson3" asp-action="Index">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" /></svg>
+                            <span>Lesson 3</span>
+                        </a>
+                    }
+                    @if (permissions.CanAccess("Lesson4", "Index"))
+                    {
+                        <a class="sidebar-link @(currentController == "Lesson4" ? "active" : "")" asp-controller="Lesson4" asp-action="Index">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v16.5M8 7h8m-8 4h8m-8 4h5" /></svg>
+                            <span>Lesson 4</span>
+                        </a>
+                    }
                 }
                 <div class="sidebar-section-label">HỆ THỐNG</div>
                 <a class="sidebar-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "")" asp-controller="Home" asp-action="Privacy">

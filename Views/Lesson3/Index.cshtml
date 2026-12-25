@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Lesson 3 - Razor View & Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/lessons.css" asp-append-version="true" />
+}
+
+<div class="lesson-page">
+    <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+        <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Lesson 3</span>
+    </nav>
+
+    <article class="lesson-card">
+        <header class="lesson-card-header">
+            <div class="lesson-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="m17 14-10 10 10 10m14-20 10 10-10 10m-5-17-5 24" /><path d="M6 5h36v38H6z" opacity=".35" /></svg>
+            </div>
+            <div class="lesson-heading-copy">
+                <span class="lesson-badge">LESSON 03</span>
+                <h1>Razor View &amp; Layout</h1>
+                <p>Xây dựng giao diện có thể tái sử dụng trong MVC.</p>
+            </div>
+        </header>
+
+        <div class="lesson-card-body">
+            <ol class="lesson-points">
+                <li>Razor kết hợp HTML với C# bằng cú pháp <code>@@</code> để hiển thị dữ liệu động.</li>
+                <li>View thường được đặt theo quy ước tại <code>Views/{Controller}/{Action}.cshtml</code>.</li>
+                <li><code>_Layout.cshtml</code> cung cấp khung giao diện chung và vùng <code>RenderBody</code>.</li>
+                <li>View có thể cung cấp CSS hoặc JavaScript riêng qua các section tùy chọn.</li>
+                <li>Partial View đóng gói các phần giao diện nhỏ để tái sử dụng ở nhiều trang.</li>
+                <li>Tag Helpers như <code>asp-controller</code> và <code>asp-action</code> tạo liên kết theo route.</li>
+            </ol>
+
+            <div class="lesson-tags" aria-label="Từ khóa">
+                <span>Razor</span>
+                <span>Layout</span>
+                <span>Tag Helpers</span>
+            </div>
+
+            <nav class="lesson-navigation" aria-label="Điều hướng bài học">
+                <a class="lesson-nav-button" asp-controller="Lesson2" asp-action="Index"><span aria-hidden="true">←</span> Bài trước</a>
+                <a class="lesson-nav-button" asp-controller="Lesson4" asp-action="Index">Bài tiếp theo <span aria-hidden="true">→</span></a>
+                <a class="lesson-nav-home" asp-controller="Home" asp-action="Index">Quay lại Trang chủ</a>
+            </nav>
+        </div>
+    </article>
+</div>

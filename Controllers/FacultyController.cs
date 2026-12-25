@@ -8,11 +8,18 @@ namespace DemoMVC.Controllers;
 public sealed class FacultyController(ApplicationDbContext context) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index() => View(await context.Faculties.OrderBy(item => item.FacultyName).ToListAsync());
+    public async Task<IActionResult> Index() =>
+        View(await context.Faculties
+            .OrderBy(item => item.MajorCode)
+            .ThenBy(item => item.FacultyId)
+            .ToListAsync());
 
     [HttpGet]
     public async Task<IActionResult> Rows() =>
-        PartialView("_Rows", await context.Faculties.OrderBy(item => item.FacultyName).ToListAsync());
+        PartialView("_Rows", await context.Faculties
+            .OrderBy(item => item.MajorCode)
+            .ThenBy(item => item.FacultyId)
+            .ToListAsync());
 
     [HttpGet]
     public async Task<IActionResult> Details(string id)
@@ -28,9 +35,16 @@ public sealed class FacultyController(ApplicationDbContext context) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Faculty faculty)
     {
+        faculty.MajorCode = NormalizeMajorCode(faculty.MajorCode);
+
         if (await context.Faculties.AnyAsync(item => item.FacultyId == faculty.FacultyId))
         {
             ModelState.AddModelError(nameof(faculty.FacultyId), "Mã khoa đã tồn tại.");
+        }
+
+        if (await MajorCodeExistsAsync(faculty.MajorCode))
+        {
+            ModelState.AddModelError(nameof(faculty.MajorCode), "Mã ngành đã tồn tại.");
         }
 
         if (!ModelState.IsValid) return InvalidPartial("_Form", faculty);
@@ -52,6 +66,13 @@ public sealed class FacultyController(ApplicationDbContext context) : Controller
     public async Task<IActionResult> Edit(string id, Faculty input)
     {
         if (id != input.FacultyId) return BadRequest(new { message = "Mã khoa không hợp lệ." });
+
+        input.MajorCode = NormalizeMajorCode(input.MajorCode);
+        if (await MajorCodeExistsAsync(input.MajorCode, id))
+        {
+            ModelState.AddModelError(nameof(input.MajorCode), "Mã ngành đã tồn tại.");
+        }
+
         if (!ModelState.IsValid) return InvalidPartial("_Form", input);
 
         var faculty = await context.Faculties.FindAsync(id);
@@ -89,5 +110,19 @@ public sealed class FacultyController(ApplicationDbContext context) : Controller
     {
         Response.StatusCode = StatusCodes.Status422UnprocessableEntity;
         return PartialView(viewName, model);
+    }
+
+    private static string NormalizeMajorCode(string? majorCode) =>
+        (majorCode ?? string.Empty).Trim().ToUpperInvariant();
+
+    private async Task<bool> MajorCodeExistsAsync(string majorCode, string? excludingFacultyId = null)
+    {
+        IQueryable<Faculty> faculties = context.Faculties;
+        if (excludingFacultyId is not null)
+        {
+            faculties = faculties.Where(item => item.FacultyId != excludingFacultyId);
+        }
+
+        return await faculties.AnyAsync(item => item.MajorCode.Trim().ToUpper() == majorCode);
     }
 }

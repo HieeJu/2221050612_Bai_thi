@@ -50,7 +50,9 @@ namespace DemoMVC.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            ViewData["FacultyId"] = new SelectList(_context.Faculties, "FacultyId", "FacultyName");
+            ViewData["FacultyId"] = new SelectList(
+                _context.Faculties.OrderBy(faculty => faculty.MajorCode).ThenBy(faculty => faculty.FacultyId),
+                "FacultyId", "FacultyName");
             return IsAjaxRequest() ? PartialView("_Form", new Student()) : View();
         }
 
@@ -106,7 +108,9 @@ namespace DemoMVC.Controllers
             var student = await _context.Students.FindAsync(id);
             if (student == null) return NotFound();
 
-            ViewData["FacultyId"] = new SelectList(_context.Faculties, "FacultyId", "FacultyName", student.FacultyId);
+            ViewData["FacultyId"] = new SelectList(
+                _context.Faculties.OrderBy(faculty => faculty.MajorCode).ThenBy(faculty => faculty.FacultyId),
+                "FacultyId", "FacultyName", student.FacultyId);
             return IsAjaxRequest() ? PartialView("_Form", student) : View(student);
         }
 
@@ -149,7 +153,9 @@ namespace DemoMVC.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewData["FacultyId"] = new SelectList(_context.Faculties, "FacultyId", "FacultyName", std.FacultyId);
+            ViewData["FacultyId"] = new SelectList(
+                _context.Faculties.OrderBy(faculty => faculty.MajorCode).ThenBy(faculty => faculty.FacultyId),
+                "FacultyId", "FacultyName", std.FacultyId);
             return IsAjaxRequest() ? InvalidPartial("_Form", std) : View(std);
         }
 
@@ -193,7 +199,11 @@ namespace DemoMVC.Controllers
         private async Task<IActionResult> CreateInvalidAsync(Student student)
         {
             ViewData["FacultyId"] = new SelectList(
-                await _context.Faculties.ToListAsync(), "FacultyId", "FacultyName", student.FacultyId);
+                await _context.Faculties
+                    .OrderBy(faculty => faculty.MajorCode)
+                    .ThenBy(faculty => faculty.FacultyId)
+                    .ToListAsync(),
+                "FacultyId", "FacultyName", student.FacultyId);
             return IsAjaxRequest() ? InvalidPartial("_Form", student) : View(student);
         }
 

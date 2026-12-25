@@ -2,6 +2,7 @@
     const modalElement = document.getElementById("genericModal");
     const modalContent = document.getElementById("modalContent");
     const modal = modalElement ? bootstrap.Modal.getOrCreateInstance(modalElement) : null;
+    const permissionDeniedMessage = "Bạn không được cấp quyền này.";
 
     function showMessage(message, isError) {
         let container = document.getElementById("crudMessage");
@@ -16,6 +17,26 @@
         window.setTimeout(() => container.classList.add("d-none"), 5000);
     }
 
+    function isPermissionDenied(xhr, responseText) {
+        const responseUrl = xhr?.responseURL || "";
+        const redirectUrl = xhr?.getResponseHeader?.("Location") || "";
+        const deniedPage = typeof responseText === "string" &&
+            /<h1[^>]*>\s*Không có quyền truy cập\s*<\/h1>/i.test(responseText);
+        return xhr?.status === 401 ||
+            xhr?.status === 403 ||
+            /AccessDenied/i.test(responseUrl) ||
+            /AccessDenied/i.test(redirectUrl) ||
+            deniedPage;
+    }
+
+    function showRequestFailure(xhr, fallbackMessage) {
+        if (isPermissionDenied(xhr)) {
+            showMessage(permissionDeniedMessage, true);
+            return;
+        }
+        showMessage(xhr?.responseJSON?.message || fallbackMessage, true);
+    }
+
     function parseValidation(form) {
         if (window.jQuery?.validator?.unobtrusive) {
             window.jQuery.validator.unobtrusive.parse(form);
@@ -27,22 +48,30 @@
         window.jQuery.ajax({
             url,
             headers: { "X-Requested-With": "XMLHttpRequest" }
-        }).done(html => {
+        }).done((html, _status, xhr) => {
+            if (isPermissionDenied(xhr, html)) {
+                showMessage(permissionDeniedMessage, true);
+                return;
+            }
             modalContent.innerHTML = html;
             parseValidation(modalContent);
             modal.show();
-        }).fail(() => showMessage("Không thể tải nội dung. Vui lòng thử lại.", true));
+        }).fail(xhr => showRequestFailure(xhr, "Không thể tải nội dung. Vui lòng thử lại."));
     }
 
     function refreshRows() {
         const table = document.querySelector("table[data-rows-url]");
         if (!table) return;
         window.jQuery.get(table.dataset.rowsUrl)
-            .done(html => {
+            .done((html, _status, xhr) => {
+                if (isPermissionDenied(xhr, html)) {
+                    showMessage(permissionDeniedMessage, true);
+                    return;
+                }
                 const body = table.tBodies[0];
                 if (body) body.innerHTML = html;
             })
-            .fail(() => showMessage("Đã lưu dữ liệu nhưng không thể làm mới danh sách.", true));
+            .fail(xhr => showRequestFailure(xhr, "Đã lưu dữ liệu nhưng không thể làm mới danh sách."));
     }
 
     document.addEventListener("click", event => {
@@ -68,7 +97,11 @@
             processData: false,
             contentType: false,
             headers: { "X-Requested-With": "XMLHttpRequest" }
-        }).done(result => {
+        }).done((result, _status, xhr) => {
+            if (isPermissionDenied(xhr, typeof result === "string" ? result : "")) {
+                showMessage(permissionDeniedMessage, true);
+                return;
+            }
             if (!result?.success) {
                 showMessage(result?.message || "Không thể hoàn tất thao tác.", true);
                 return;
@@ -82,8 +115,7 @@
                 parseValidation(modalContent);
                 return;
             }
-            const response = xhr.responseJSON;
-            showMessage(response?.message || "Thao tác thất bại. Vui lòng thử lại.", true);
+            showRequestFailure(xhr, "Thao tác thất bại. Vui lòng thử lại.");
         });
     });
 })();

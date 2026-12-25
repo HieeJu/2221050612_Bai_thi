@@ -19,8 +19,15 @@ public sealed class ActionPermissionSnapshot
 
     public bool CanAccess(string controller, string action) =>
         IsAdministrator ||
-        (!IsAdministratorOnlyController(controller) && allowedActions.Contains((controller, action)));
+        (IsPermissionManagedAction(controller, action) &&
+         !IsAdministratorOnlyController(controller) &&
+         allowedActions.Contains((controller, action)));
 
     public static bool IsAdministratorOnlyController(string controller) =>
         AdministratorOnlyControllers.Contains(controller);
+
+    public static bool IsPermissionManagedAction(string controller, string action) =>
+        !string.Equals(controller, "Lesson4", StringComparison.OrdinalIgnoreCase) ||
+        (!string.Equals(action, "DemoViewBag", StringComparison.OrdinalIgnoreCase) &&
+         !string.Equals(action, "Search", StringComparison.OrdinalIgnoreCase));
 }

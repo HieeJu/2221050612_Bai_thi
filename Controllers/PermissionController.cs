@@ -15,11 +15,14 @@ public sealed class PermissionController(
     public async Task<IActionResult> Index()
     {
         var roles = await roleManager.Roles.OrderBy(role => role.Name).ToListAsync();
-        var actions = await context.ControllerActions
-            .Include(action => action.RolePermissions)
+        var actions = (await context.ControllerActions
+                .Include(action => action.RolePermissions)
+                .ToListAsync())
+            .Where(action => ActionPermissionSnapshot.IsPermissionManagedAction(
+                action.Controller, action.Action))
             .OrderBy(action => action.Controller)
             .ThenBy(action => action.Action)
-            .ToListAsync();
+            .ToList();
         var model = new PermissionMatrixViewModel
         {
             Roles = roles.Select(role => new PermissionRoleViewModel
@@ -46,8 +49,10 @@ public sealed class PermissionController(
     {
         var roles = await roleManager.Roles.ToListAsync();
         var manageableRoleIds = roles.Where(role => role.Name != "Admin").Select(role => role.Id).ToHashSet();
-        var actionControllers = await context.ControllerActions
-            .ToDictionaryAsync(action => action.Id, action => action.Controller);
+        var actionControllers = (await context.ControllerActions.ToListAsync())
+            .Where(action => ActionPermissionSnapshot.IsPermissionManagedAction(
+                action.Controller, action.Action))
+            .ToDictionary(action => action.Id, action => action.Controller);
         var requested = new HashSet<(string RoleId, int ActionId)>();
 
         foreach (var grantKey in model.GrantKeys.Distinct())

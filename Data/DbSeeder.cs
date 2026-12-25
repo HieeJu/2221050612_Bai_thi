@@ -1,3 +1,4 @@
+using DemoMVC.Authorization;
 using DemoMVC.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Controllers;
@@ -45,6 +46,8 @@ namespace DemoMVC.Data
 
             var knownActions = actionProvider.ActionDescriptors.Items
                 .OfType<ControllerActionDescriptor>()
+                .Where(descriptor => ActionPermissionSnapshot.IsPermissionManagedAction(
+                    descriptor.ControllerName, descriptor.ActionName))
                 .Select(descriptor => new ControllerAction
                 {
                     Controller = descriptor.ControllerName,

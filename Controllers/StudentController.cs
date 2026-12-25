@@ -59,7 +59,7 @@ namespace DemoMVC.Controllers
         // ==========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("FullName,Address,Email,FacultyId")] Student std, string yearPrefix = "28", string systemPrefix = "21")
+        public async Task<IActionResult> Create([Bind("FullName,Address,Email,FacultyId")] Student std, string systemPrefix = "21")
         {
             var faculty = await _context.Faculties.FindAsync(std.FacultyId);
             if (faculty is null)
@@ -68,7 +68,8 @@ namespace DemoMVC.Controllers
                 return await CreateInvalidAsync(std);
             }
 
-            string majorPrefix = faculty.MajorCode;
+            string yearPrefix = (DateTime.Now.Year % 100).ToString("D2");
+            string majorPrefix = string.IsNullOrWhiteSpace(faculty.MajorCode) ? "01" : faculty.MajorCode;
             string prefix = $"{yearPrefix}{systemPrefix}{majorPrefix}";
 
             var maxStudentId = await _context.Students
